@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#fffaf5" />
+  <title>Happy Birthday, Shubhangi • A Little Something For You</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes, Playfair Display, Caveat, Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================
+       1. Unified Warm Cream, Rose-Pink, Raspberry & Gold Palette
+       ========================================================== */
+    :root {
+      --cream: #fffaf5;
+      --cream-warm: #fdf2ea;
+      --sakura: #fce7f3;
+      --rose-pink: #f472b6;
+      --rose-vivid: #e11d48;
+      --raspberry: #881337;
+      --raspberry-mid: #9f1239;
+      --cocoa: #4a2c2a;
+      --gold: #d97706;
+      --gold-bright: #f59e0b;
+      --rose-muted: #9a5b6d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--cocoa);
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(ellipse at 12% 10%, rgba(252, 231, 243, 0.72) 0%, transparent 48%),
+        radial-gradient(ellipse at 88% 18%, rgba(253, 242, 234, 0.9) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 92%, rgba(244, 114, 182, 0.14) 0%, transparent 55%),
+        linear-gradient(160deg, #fffaf5 0%, #fdf2ea 52%, #fff5f8 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    body.lock-scroll {
+      overflow: hidden;
+    }
+
+    .font-script { font-family: 'Great Vibes', cursive; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .font-hand { font-family: 'Caveat', cursive; }
+
+    /* ==========================================================
+       2. Ambient Drifting Heart-Petals & Sparkles (Pages 02–04)
+       ========================================================== */
+    #ambientLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    #ambientLayer.visible {
+      opacity: 1;
+    }
+
+    @keyframes ambientDrift {
+      0% {
+        transform: translateY(-8vh) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      12% { opacity: var(--a-op, 0.55); }
+      85% { opacity: var(--a-op, 0.55); }
+      100% {
+        transform: translateY(106vh) translateX(var(--a-drift, 45px)) rotate(320deg) scale(1);
+        opacity: 0;
+      }
+    }
+
+    @keyframes ambientTwinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 0.85; transform: scale(1.25); }
+    }
+
+    .ambient-petal {
+      position: absolute;
+      top: -30px;
+      animation: ambientDrift var(--a-dur, 16s) linear infinite;
+      animation-delay: var(--a-del, 0s);
+      will-change: transform, opacity;
+    }
+
+    .ambient-sparkle {
+      position: absolute;
+      animation: ambientTwinkle var(--a-dur, 3.6s) ease-in-out infinite;
+      animation-delay: var(--a-del, 0s);
+    }
+
+    /* ==========================================================
+       3. Top Frosted-Cream Journey Bar & Floating Music Toggle
+       ========================================================== */
+    #journeyNavWrap {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: calc(100vw - 24px);
+    }
+    #journeyNavWrap.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .frosted-cream {
+      background: rgba(255, 250, 245, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(225, 29, 72, 0.16);
+      box-shadow:
+        0 10px 30px -6px rgba(136, 19, 55, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .nav-pill {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      color: var(--rose-muted);
+    }
+    .nav-pill:hover {
+      background: rgba(252, 231, 243, 0.85);
+      color: var(--raspberry);
+    }
+    .nav-pill.active-pill {
+      background: linear-gradient(135deg, #e11d48 0%, #9f1239 100%);
+      color: #fffaf5;
+      box-shadow: 0 4px 14px -2px rgba(225, 29, 72, 0.45);
+    }
+
+    .music-toggle-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 85;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(255, 250, 245, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(225, 29, 72, 0.22);
+      color: var(--raspberry);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px -4px rgba(136, 19, 55, 0.14);
+      transition: all 0.3s ease;
+    }
+    .music-toggle-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(225, 29, 72, 0.45);
+    }
+    .music-toggle-btn.dark-mode {
+      background: rgba(255, 250, 245, 0.14);
+      border-color: rgba(255, 250, 245, 0.35);
+      color: #fffaf5;
+    }
+    .music-toggle-btn.playing {
+      animation: musicGlow 2.4s ease-in-out infinite;
+    }
+    @keyframes musicGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.3); }
+      50% { box-shadow: 0 0 0 9px rgba(225, 29, 72, 0); }
+    }
+
+    @media (max-width: 767px) {
+      #journeyNavWrap {
+        top: 64px;
+      }
+    }
+
+    /* ==========================================================
+       4. Shared Buttons & Page Section Transitions
+       ========================================================== */
+    .btn-rose-gold {
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 55%, #d97706 100%);
+      background-size: 180% 180%;
+      color: #fffaf5;
+      box-shadow:
+        0 12px 28px -6px rgba(225, 29, 72, 0.44),
+        0 4px 12px -2px rgba(217, 119, 6, 0.28);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-rose-gold:hover {
+      background-position: 100% 50%;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow:
+        0 18px 34px -6px rgba(225, 29, 72, 0.54),
+        0 6px 16px -2px rgba(245, 158, 11, 0.36);
+    }
+    .btn-rose-gold:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-cream-outline {
+      background: rgba(255, 250, 245, 0.85);
+      border: 1.5px solid rgba(225, 29, 72, 0.24);
+      color: var(--raspberry);
+      transition: all 0.25s ease;
+    }
+    .btn-cream-outline:hover {
+      background: #fce7f3;
+      border-color: rgba(225, 29, 72, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .app-page {
+      display: none;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .app-page.active-page {
+      display: block;
+      animation: pageFadeSlide 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pageFadeSlide {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================
+       5. PAGE 01 — 3-Stage Intro (Bow → Letterbox → Heart Tree)
+       ========================================================== */
+    #page-1 {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .intro-stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .intro-stage.active-stage {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Stage 1: Bow & Arrow */
+    #stage1 {
+      background:
+        radial-gradient(circle at 60% 44%, rgba(252, 231, 243, 0.85) 0%, rgba(255, 250, 245, 0) 55%),
+        linear-gradient(150deg, #fffaf5 0%, #fdf2ea 60%, #fce7f3 100%);
+      touch-action: none;
+      z-index: 20;
+    }
+    #stage1Svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #stage1Svg.dragging { cursor: grabbing; }
+
+    .heart-pulse {
+      animation: heartBeat 2s ease-in-out infinite;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.06); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.04); }
+      60% { transform: scale(1); }
+    }
+
+    #shockwaveLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      overflow: hidden;
+    }
+    #shockwaveCircle {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #e11d48 0%, #9f1239 58%, #881337 100%);
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    #shockwaveCircle.expand {
+      opacity: 1;
+      transition: transform 0.85s cubic-bezier(0.32, 0, 0.2, 1), opacity 0.2s ease;
+    }
+
+    /* Stage 2: Cinematic Letterbox Card */
+    #stage2 {
+      background: radial-gradient(circle at 50% 45%, #be123c 0%, #9f1239 50%, #6b0f2a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 40;
+    }
+    .letterbox-bar {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: clamp(44px, 9.5vh, 88px);
+      background: #14080c;
+      z-index: 2;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .letterbox-top { top: 0; transform: translateY(-100%); }
+    .letterbox-bottom { bottom: 0; transform: translateY(100%); }
+    #stage2.active-stage .letterbox-top,
+    #stage2.active-stage .letterbox-bottom {
+      transform: translateY(0);
+    }
+
+    .s2-anim {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    #stage2.active-stage .s2-1 { animation: s2Up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
+    #stage2.active-stage .s2-2 { animation: s2Up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards; }
+    #stage2.active-stage .s2-3 { animation: s2Up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards; }
+    #stage2.active-stage .s2-4 { animation: s2Up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards; }
+    @keyframes s2Up { to { opacity: 1; transform: translateY(0); } }
+
+    .s2-swish-path {
+      fill: none;
+      stroke: #fbbf24;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 460;
+      stroke-dashoffset: 460;
+      filter: drop-shadow(0 3px 10px rgba(251, 191, 36, 0.55));
+    }
+    #stage2.active-stage .s2-swish-path {
+      animation: drawGoldSwish 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards;
+    }
+    @keyframes drawGoldSwish { to { stroke-dashoffset: 0; } }
+
+    /* Stage 3: Lush Blooming Heart-Flower Tree */
+    #stage3 {
+      background:
+        radial-gradient(circle at 70% 42%, rgba(252, 231, 243, 0.85) 0%, rgba(255, 250, 245, 0) 56%),
+        radial-gradient(circle at 20% 75%, rgba(254, 243, 199, 0.45) 0%, rgba(255, 250, 245, 0) 50%),
+        linear-gradient(155deg, #fffaf5 0%, #fdf2ea 58%, #fff1f5 100%);
+      z-index: 50;
+    }
+    #treeCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stage3-copy {
+      position: absolute;
+      left: clamp(24px, 6.5vw, 96px);
+      top: 52%;
+      transform: translateY(-50%);
+      z-index: 5;
+      max-width: 440px;
+      text-align: left;
+    }
+    .s3-anim {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    #stage3.show-text .s3-1 { animation: s2Up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards; }
+    #stage3.show-text .s3-2 { animation: s2Up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards; }
+    #stage3.show-text .s3-3 { animation: s2Up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.58s forwards; }
+    #stage3.show-text .s3-4 { animation: s2Up 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.82s forwards; }
+
+    @media (max-width: 767px) {
+      .stage3-copy {
+        left: 50%;
+        top: 112px;
+        transform: translateX(-50%);
+        width: 90%;
+        text-align: center;
+      }
+      .stage3-copy .s3-actions {
+        justify-content: center;
+      }
+    }
+
+    /* ==========================================================
+       6. PAGE 02 — Constellation of Reasons (Raspberry & Gold)
+       ========================================================== */
+    .twilight-rose-frame {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(190, 18, 60, 0.35) 0%, transparent 65%),
+        linear-gradient(155deg, #4c0d24 0%, #37091b 52%, #2b0816 100%);
+      border: 2px solid rgba(245, 158, 11, 0.42);
+      box-shadow:
+        0 24px 55px -10px rgba(76, 13, 36, 0.42),
+        0 0 38px rgba(244, 114, 182, 0.25),
+        inset 0 0 40px rgba(252, 231, 243, 0.06);
+    }
+
+    .constellation-line {
+      stroke: rgba(251, 191, 36, 0.22);
+      stroke-width: 1.6;
+      stroke-dasharray: 5 5;
+      transition: stroke 0.6s ease, stroke-width 0.5s ease, filter 0.5s ease;
+    }
+    .constellation-line.lit {
+      stroke: #fbbf24;
+      stroke-width: 2.6;
+      stroke-dasharray: none;
+      filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.85));
+    }
+
+    .star-node {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .star-node:hover {
+      transform: scale(1.18);
+    }
+    .star-halo {
+      opacity: 0.22;
+      transition: opacity 0.45s ease, r 0.45s ease;
+    }
+    .star-node.lit .star-halo {
+      opacity: 0.85;
+      animation: starPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1); opacity: 0.72; }
+      50% { transform: scale(1.22); opacity: 0.98; }
+    }
+
+    /* ==========================================================
+       7. PAGE 03 — Sweet Memories Polaroid Wall
+       ========================================================== */
+    .polaroid-card {
+      position: relative;
+      background: #ffffff;
+      padding: 14px 14px 20px;
+      border-radius: 6px;
+      border: 1px solid rgba(244, 114, 182, 0.16);
+      box-shadow:
+        0 14px 32px -6px rgba(136, 19, 55, 0.14),
+        0 4px 12px -2px rgba(244, 114, 182, 0.12);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease;
+    }
+    .polaroid-card:hover,
+    .polaroid-card:focus-within {
+      transform: rotate(0deg) translateY(-8px) scale(1.02);
+      box-shadow:
+        0 26px 46px -10px rgba(136, 19, 55, 0.22),
+        0 10px 22px -4px rgba(244, 114, 182, 0.18);
+      z-index: 15;
+    }
+    .tilt-1 { --tilt: -2.5deg; }
+    .tilt-2 { --tilt: 2deg; }
+    .tilt-3 { --tilt: -1.5deg; }
+    .tilt-4 { --tilt: 2.5deg; }
+
+    .washi-tape {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      width: 114px;
+      height: 27px;
+      transform: translateX(-50%) rotate(var(--t-rot, -3deg));
+      border-radius: 3px;
+      opacity: 0.88;
+      box-shadow: 0 2px 6px rgba(136, 19, 55, 0.12);
+      pointer-events: none;
+      z-index: 10;
+    }
+    .washi-rose {
+      background: repeating-linear-gradient(45deg, rgba(244, 114, 182, 0.55) 0 8px, rgba(252, 231, 243, 0.78) 8px 16px);
+      --t-rot: -4deg;
+    }
+    .washi-gold {
+      background: repeating-linear-gradient(-45deg, rgba(245, 158, 11, 0.42) 0 8px, rgba(254, 243, 199, 0.78) 8px 16px);
+      --t-rot: 3.5deg;
+    }
+    .washi-blush {
+      background: radial-gradient(rgba(255, 255, 255, 0.65) 22%, transparent 22%) 0 0 / 10px 10px, rgba(251, 113, 133, 0.48);
+      --t-rot: -2deg;
+    }
+    .washi-champagne {
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.45), rgba(244, 114, 182, 0.52));
+      --t-rot: 2.5deg;
+    }
+
+    .editable-field {
+      outline: none;
+      border-bottom: 1.5px dashed transparent;
+      border-radius: 6px;
+      padding: 2px 6px;
+      transition: all 0.22s ease;
+    }
+    .editable-field:hover {
+      background: rgba(252, 231, 243, 0.55);
+      border-bottom-color: rgba(225, 29, 72, 0.35);
+    }
+    .editable-field:focus {
+      background: rgba(252, 231, 243, 0.85);
+      border-bottom-color: #e11d48;
+    }
+
+    /* ==========================================================
+       8. PAGE 04 — Ivory Cotton Letter & Floating Wish Lanterns
+       ========================================================== */
+    .stationery-card {
+      position: relative;
+      background: linear-gradient(170deg, #fffdf9 0%, #fffaf5 55%, #fdf2ea 100%);
+      border: 1.5px solid rgba(217, 119, 6, 0.28);
+      box-shadow:
+        0 24px 55px -10px rgba(136, 19, 55, 0.14),
+        inset 0 0 0 8px rgba(255, 250, 245, 0.9),
+        inset 0 0 0 9.5px rgba(225, 29, 72, 0.14);
+    }
+
+    .wax-seal {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #fb7185 0%, #e11d48 45%, #881337 100%);
+      box-shadow:
+        0 8px 20px rgba(136, 19, 55, 0.38),
+        inset 0 2px 6px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 6px rgba(74, 4, 26, 0.55);
+      display: grid;
+      place-items: center;
+      color: #fffaf5;
+      font-size: 24px;
+    }
+
+    /* Floating Sky Lanterns Overlay */
+    #lanternSkyLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 65;
+    }
+
+    @keyframes lanternFloat {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.75) rotate(-2deg);
+        opacity: 0;
+      }
+      8% {
+        opacity: 1;
+        transform: translateY(-6vh) translateX(8px) scale(1) rotate(2deg);
+      }
+      50% {
+        transform: translateY(-56vh) translateX(var(--l-sway, -26px)) scale(0.96) rotate(-2.5deg);
+        opacity: 0.98;
+      }
+      90% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-118vh) translateX(var(--l-sway-end, 28px)) scale(0.84) rotate(2deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.16); opacity: 1; }
+    }
+
+    .sky-lantern {
+      position: absolute;
+      bottom: -140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: lanternFloat var(--l-dur, 12s) ease-in-out forwards;
+      will-change: transform, opacity;
+    }
+
+    .lantern-body {
+      position: relative;
+      width: 68px;
+      height: 86px;
+      border-radius: 34px 34px 16px 16px;
+      background: radial-gradient(circle at 50% 62%, #fef08a 0%, #fbbf24 38%, #fb7185 82%, #e11d48 100%);
+      box-shadow:
+        0 0 28px rgba(251, 191, 36, 0.72),
+        0 0 54px rgba(244, 114, 182, 0.45),
+        inset 0 -10px 18px rgba(159, 18, 57, 0.4);
+      border: 1px solid rgba(255, 250, 245, 0.55);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 10px;
+    }
+
+    .lantern-flame {
+      width: 14px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle, #ffffff 10%, #fef08a 55%, #f59e0b 100%);
+      box-shadow: 0 0 14px #fef08a;
+      animation: flameFlicker 0.65s ease-in-out infinite;
+    }
+
+    .lantern-rim {
+      width: 34px;
+      height: 6px;
+      border-radius: 99px;
+      background: #9f1239;
+      margin-top: -2px;
+    }
+
+    .lantern-wish-tag {
+      margin-top: 8px;
+      max-width: 190px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 250, 245, 0.92);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--raspberry);
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      line-height: 1.15;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(136, 19, 55, 0.16);
+    }
+
+    /* Floating petal burst on lantern release */
+    @keyframes petalBurstFloat {
+      0% { transform: translate(0, 0) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--px, 40px), var(--py, -160px)) scale(1.1) rotate(240deg); opacity: 0; }
+    }
+    .burst-petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 68;
+      animation: petalBurstFloat 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-pink-200 selection:text-rose-950">
+  <!--
+    READY-TO-USE CUSTOM SONG:
+    Place your own "my-song.mp3" in the same folder as birthday-wishes.html.
+    If no MP3 is found, the Play Melody button seamlessly falls back to the built-in
+    Web Audio API romantic music-box/harp melody.
+  -->
+  <audio id="bgMusic" src="my-song.mp3" loop preload="auto"></audio>
+  
+
+  <!-- Ambient Drifting Heart-Petals & Golden Sparkles Layer (Pages 02–04) -->
+  <div id="ambientLayer" aria-hidden="true"></div>
+
+  <!-- Floating Sky Lanterns Overlay (Page 04 Finale) -->
+  <div id="lanternSkyLayer" aria-hidden="true"></div>
+
+  <!-- ==========================================================
+       GLOBAL: Top Frosted-Cream Journey Pill Stepper
+       ========================================================== -->
+  <div id="journeyNavWrap">
+    <nav
+      aria-label="Birthday Journey Navigation"
+      class="frosted-cream inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold overflow-x-auto max-w-full"
+    >
+      <button type="button" data-nav="1" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-full">01 Intro</button>
+      <span class="text-rose-300 select-none" aria-hidden="true">•</span>
+      <button type="button" data-nav="2" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-full">02 Reasons</button>
+      <span class="text-rose-300 select-none" aria-hidden="true">•</span>
+      <button type="button" data-nav="3" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-full">03 Memories</button>
+      <span class="text-rose-300 select-none" aria-hidden="true">•</span>
+      <button type="button" data-nav="4" class="nav-pill whitespace-nowrap px-3 py-1.5 rounded-full">04 Wishes</button>
+    </nav>
+  </div>
+
+  <!-- GLOBAL: Floating Music Toggle Button -->
+  <button
+    id="musicToggleBtn"
+    type="button"
+    class="music-toggle-btn"
+    aria-pressed="false"
+    aria-label="Play or pause birthday melody"
+  >
+    <span id="musicLabel">Play Melody ♪</span>
+  </button>
+
+  <!-- ==========================================================
+       PAGE 01 — INTERACTIVE 3-STAGE INTRO
+       ========================================================== -->
+  <section id="page-1" class="app-page active-page" aria-label="Page 01 Interactive Intro">
+    <!-- STAGE 1: Interactive Bow & Arrow + Glossy 3D Heart -->
+    <div id="stage1" class="intro-stage active-stage">
+      <p
+        id="stage1Caption"
+        class="font-serif italic text-lg sm:text-2xl text-[#9a5b6d] absolute left-1/2 -translate-x-1/2 pointer-events-none whitespace-nowrap"
+      >
+        a little something, for my best friend
+      </p>
+
+      <svg id="stage1Svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pull and release the bow to shoot the heart">
+        <defs>
+          <radialGradient id="heartBodyGrad" cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#ff99bc" />
+            <stop offset="32%" stop-color="#f43f5e" />
+            <stop offset="72%" stop-color="#e11d48" />
+            <stop offset="100%" stop-color="#881337" />
+          </radialGradient>
+          <radialGradient id="heartAmbientGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f472b6" stop-opacity="0.48" />
+            <stop offset="55%" stop-color="#fbcfe8" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#fbcfe8" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="heartSpecGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="goldTipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fde68a" />
+            <stop offset="50%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#b45309" />
+          </linearGradient>
+          <filter id="heartShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#e11d48" flood-opacity="0.32" />
+          </filter>
+        </defs>
+
+        <circle id="heartGlowCircle" r="115" fill="url(#heartAmbientGlow)" />
+        <path id="trajectoryArc" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 8" stroke-linecap="round" opacity="0" />
+
+        <!-- Glossy 3D Pink/Rose Heart Target -->
+        <g id="heartAnchor">
+          <g id="heartPulseGroup" class="heart-pulse" filter="url(#heartShadow)">
+            <path
+              d="M 0 46 C -4 42, -58 8, -58 -22 C -58 -45, -40 -58, -22 -58 C -9 -58, -2 -49, 0 -42 C 2 -49, 9 -58, 22 -58 C 40 -58, 58 -45, 58 -22 C 58 8, 4 42, 0 46 Z"
+              fill="url(#heartBodyGrad)"
+            />
+            <ellipse cx="-24" cy="-32" rx="16" ry="9" transform="rotate(-32 -24 -32)" fill="url(#heartSpecGrad)" />
+            <circle cx="-35" cy="-19" r="3.2" fill="#ffffff" opacity="0.58" />
+            <path d="M 28 -44 C 41 -40, 47 -28, 44 -15" fill="none" stroke="#fbcfe8" stroke-width="2.5" stroke-linecap="round" opacity="0.5" />
+          </g>
+        </g>
+
+        <g id="burstLayer"></g>
+
+        <!-- Minimalist Black Recurve Bow & Arrow with Heart Fletching -->
+        <g id="bowGroup">
+          <polyline id="bowString" fill="none" stroke="#4a2c2a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="bowLimbs" fill="none" stroke="#1f1416" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="8" y1="-10" x2="8" y2="10" stroke="#e11d48" stroke-width="4" stroke-linecap="round" />
+
+          <g id="arrowGroup">
+            <line x1="-14" y1="0" x2="86" y2="0" stroke="#4a2c2a" stroke-width="2.6" stroke-linecap="round" />
+            <!-- Heart-shaped Crimson Fletching -->
+            <path d="M -20 0 C -26 -8, -14 -12, -10 -4 C -6 -12, 4 -8, -4 0 C 4 8, -6 12, -10 4 C -14 12, -26 8, -20 0 Z" fill="#e11d48" />
+            <!-- Champagne-Gold Arrowhead -->
+            <polygon points="82,-6 100,0 82,6 86,0" fill="url(#goldTipGrad)" />
+          </g>
+        </g>
+      </svg>
+
+      <div class="absolute bottom-7 sm:bottom-11 left-1/2 -translate-x-1/2 text-center pointer-events-none">
+        <p class="text-[11px] font-bold tracking-[0.34em] uppercase text-[#9a5b6d]">PULL &amp; RELEASE</p>
+        <p class="mt-1.5 text-xs text-[#9a5b6d]/75">drag back the bowstring or tap the bow to shoot</p>
+      </div>
+    </div>
+
+    <!-- Radial Shockwave Transition Layer -->
+    <div id="shockwaveLayer" aria-hidden="true">
+      <div id="shockwaveCircle"></div>
+    </div>
+
+    <!-- STAGE 2: Cinematic Letterbox Title Card -->
+    <div id="stage2" class="intro-stage">
+      <div class="letterbox-bar letterbox-top" aria-hidden="true"></div>
+      <div class="letterbox-bar letterbox-bottom" aria-hidden="true"></div>
+
+      <div class="relative z-10 text-center px-6 text-[#fffaf5]">
+        <p class="s2-anim s2-1 font-serif italic text-lg sm:text-2xl text-pink-100/90 mb-3">
+          make a wish...
+        </p>
+        <h1 class="s2-anim s2-2 font-serif font-bold text-5xl sm:text-7xl md:text-8xl leading-[0.98] tracking-tight drop-shadow-lg">
+          Happy Birthday,<br />Bestie
+        </h1>
+        <div class="w-[min(340px,74vw)] h-7 mx-auto my-3" aria-hidden="true">
+          <svg viewBox="0 0 360 32" class="w-full h-full" preserveAspectRatio="none">
+            <path class="s2-swish-path" d="M 14 20 C 92 6, 224 4, 344 16" />
+          </svg>
+        </div>
+        <p class="s2-anim s2-3 font-serif italic text-base sm:text-xl text-amber-100/90">
+          to someone truly worth celebrating
+        </p>
+        <p class="s2-anim s2-4 mt-8 text-[11px] tracking-[0.26em] uppercase text-pink-100/60">
+          tap anywhere to continue
+        </p>
+      </div>
+    </div>
+
+    <!-- STAGE 3: Lush 750+ Blooming Heart-Flower Tree -->
+    <div id="stage3" class="intro-stage">
+      <canvas id="treeCanvas" aria-hidden="true"></canvas>
+
+      <div class="stage3-copy">
+        <p class="s3-anim s3-1 font-serif italic text-base sm:text-xl text-[#9a5b6d] mb-1">
+          here’s to a year that blooms ✨
+        </p>
+        <h2 class="s3-anim s3-2 font-script text-6xl sm:text-7xl md:text-8xl text-[#e11d48] leading-[1.02] drop-shadow-sm">
+          Happy Birthday, Bestie
+        </h2>
+        <p class="s3-anim s3-3 mt-3 text-sm sm:text-base text-[#4a2c2a]/85 font-medium leading-relaxed">
+          May your new year overflow with endless laughter, soft moments, and every single dream your heart has been wishing for.
+        </p>
+
+        <div class="s3-anim s3-4 s3-actions mt-6 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="goToPage(2)"
+            class="btn-rose-gold inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold text-sm sm:text-base tracking-wide"
+          >
+            <span>Next: Constellation of Reasons</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button
+            id="replayIntroBtn"
+            type="button"
+            class="btn-cream-outline inline-flex items-center gap-1.5 px-5 py-3 rounded-full font-bold text-xs sm:text-sm"
+          >
+            <span>Replay Intro ↺</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       PAGE 02 — CONSTELLATION OF REASONS (Warm Rose & Raspberry)
+       ========================================================== -->
+  <section id="page-2" class="app-page relative z-10 max-w-4xl mx-auto px-5 sm:px-8 pt-28 md:pt-24 pb-16" aria-label="Page 02 Constellation of Reasons">
+    <header class="text-center mb-8">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full frosted-cream text-xs font-bold tracking-wider text-[#9f1239] uppercase mb-3">
+        <span>✦</span> Page 02 • Written in Blooms <span>✦</span>
+      </span>
+      <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-[#881337] leading-tight">
+        Constellation of Reasons
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-[#4a2c2a]/80 max-w-lg mx-auto font-medium">
+        Tap each glowing star-blossom inside the velvet rose sky to reveal why you’re the best friend anyone could ever ask for.
+      </p>
+    </header>
+
+    <!-- Deep Raspberry-Velvet Twilight Frame -->
+    <div class="twilight-rose-frame rounded-[28px] p-4 sm:p-7 max-w-2xl mx-auto relative overflow-hidden">
+      <!-- Live Counter & Light All Stars Helper -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+        <span id="starCounter" class="text-xs sm:text-sm font-bold text-amber-200 tracking-wide">
+          0 / 6 stars lit ✨
+        </span>
+        <button
+          id="lightAllStarsBtn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-amber-300/40 text-amber-100 text-xs font-bold transition-all"
+        >
+          Light All Stars ✨
+        </button>
+      </div>
+
+      <!-- Interactive 6-Star SVG Heart Constellation -->
+      <div class="w-full max-w-md mx-auto">
+        <svg viewBox="0 0 400 330" class="w-full h-auto overflow-visible" role="group" aria-label="6-Star Heart Constellation">
+          <defs>
+            <radialGradient id="starHaloGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.95" />
+              <stop offset="50%" stop-color="#f472b6" stop-opacity="0.4" />
+              <stop offset="100%" stop-color="#f472b6" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Subtle Ambient Background Stars -->
+          <g fill="#fce7f3" opacity="0.35">
+            <circle cx="42" cy="48" r="1.5" /><circle cx="355" cy="60" r="1.8" />
+            <circle cx="70" cy="275" r="1.4" /><circle cx="340" cy="260" r="1.6" />
+            <circle cx="200" cy="30" r="1.2" /><circle cx="30" cy="175" r="1.3" />
+            <circle cx="372" cy="168" r="1.5" /><circle cx="145" cy="295" r="1.4" />
+          </g>
+
+          <!-- Heart Constellation Connecting Lines -->
+          <line id="cLine-0" class="constellation-line" x1="200" y1="115" x2="112" y2="78" />
+          <line id="cLine-1" class="constellation-line" x1="112" y1="78" x2="72" y2="165" />
+          <line id="cLine-2" class="constellation-line" x1="72" y1="165" x2="200" y2="282" />
+          <line id="cLine-3" class="constellation-line" x1="200" y1="282" x2="328" y2="165" />
+          <line id="cLine-4" class="constellation-line" x1="328" y1="165" x2="288" y2="78" />
+          <line id="cLine-5" class="constellation-line" x1="288" y1="78" x2="200" y2="115" />
+
+          <!-- 6 Interactive Star-Blossom Nodes -->
+          <g class="star-node" data-star="0" transform="translate(200, 115)" tabindex="0" role="button" aria-label="Star 1: Endless Laughter">
+            <circle class="star-halo" r="28" fill="url(#starHaloGrad)" />
+            <path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="1" />
+            <circle r="3" fill="#fffaf5" />
+          </g>
+          <g class="star-node" data-star="1" transform="translate(112, 78)" tabindex="0" role="button" aria-label="Star 2: My Safe Space">
+            <circle class="star-halo" r="28" fill="url(#starHaloGrad)" />
+            <path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="1" />
+            <circle r="3" fill="#fffaf5" />
+          </g>
+          <g class="star-node" data-star="2" transform="translate(72, 165)" tabindex="0" role="button" aria-label="Star 3: Purest Kindness">
+            <circle class="star-halo" r="28" fill="url(#starHaloGrad)" />
+            <path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="1" />
+            <circle r="3" fill="#fffaf5" />
+          </g>
+          <g class="star-node" data-star="3" transform="translate(200, 282)" tabindex="0" role="button" aria-label="Star 4: Unforgettable Memories">
+            <circle class="star-halo" r="28" fill="url(#starHaloGrad)" />
+            <path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="1" />
+            <circle r="3" fill="#fffaf5" />
+          </g>
+          <g class="star-node" data-star="4" transform="translate(328, 165)" tabindex="0" role="button" aria-label="Star 5: Your Radiant Spirit">
+            <circle class="star-halo" r="28" fill="url(#starHaloGrad)" />
+            <path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="1" />
+            <circle r="3" fill="#fffaf5" />
+          </g>
+          <g class="star-node" data-star="5" transform="translate(288, 78)" tabindex="0" role="button" aria-label="Star 6: Bestie Forever">
+            <circle class="star-halo" r="28" fill="url(#starHaloGrad)" />
+            <path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="1" />
+            <circle r="3" fill="#fffaf5" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Frosted-Cream Note Card Revealed on Star Click -->
+    <div id="reasonCard" class="frosted-cream rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto mt-6 text-center" aria-live="polite">
+      <p id="reasonTag" class="text-xs font-bold tracking-[0.22em] uppercase text-[#d97706] mb-1.5">
+        ✦ Tap a Star Above ✦
+      </p>
+      <h2 id="reasonTitle" class="font-serif italic text-2xl sm:text-3xl font-semibold text-[#881337] mb-2">
+        Six Reasons You’re Unforgettable
+      </h2>
+      <p id="reasonBody" class="text-sm sm:text-base text-[#4a2c2a]/85 leading-relaxed">
+        Every glowing star-blossom holds a little note about why having you as my best friend is one of life’s greatest gifts.
+      </p>
+    </div>
+
+    <!-- Page 02 Bottom Navigation -->
+    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <button type="button" onclick="goToPage(1, true)" class="btn-cream-outline px-6 py-3 rounded-full text-sm font-bold w-full sm:w-auto">
+        ← Back to Tree
+      </button>
+      <button type="button" onclick="goToPage(3)" class="btn-rose-gold px-8 py-3.5 rounded-full text-sm sm:text-base font-bold w-full sm:w-auto">
+        Next: Sweet Memories →
+      </button>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       PAGE 03 — SWEET MEMORIES (Heart-Blossom Polaroids)
+       ========================================================== -->
+  <section id="page-3" class="app-page relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pt-28 md:pt-24 pb-16" aria-label="Page 03 Sweet Memories">
+    <header class="text-center mb-12">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full frosted-cream text-xs font-bold tracking-wider text-[#9f1239] uppercase mb-3">
+        <span>❀</span> Page 03 • Sweet Memories <span>❀</span>
+      </span>
+      <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-[#881337] leading-tight">
+        Moments I’ll Always Treasure
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-[#4a2c2a]/80 max-w-lg mx-auto font-medium">
+        Click any Polaroid frame to add your own photo, and tap the handwritten caption or date below to personalize it.
+      </p>
+    </header>
+
+    <!-- 2x2 Responsive Polaroid Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 sm:gap-14 max-w-4xl mx-auto px-2">
+      <!-- Polaroid 1 -->
+      <article class="polaroid-card tilt-1 group" data-mem-id="0">
+        <div class="washi-tape washi-rose" aria-hidden="true"></div>
+        <span class="absolute top-3 right-3 text-rose-400/75 text-base pointer-events-none z-10" aria-hidden="true">🌸</span>
+        <div class="photo-trigger relative aspect-[4/3.5] w-full overflow-hidden rounded-[3px] cursor-pointer bg-gradient-to-br from-[#fce7f3] via-[#fffaf5] to-[#fef3c7] border border-pink-200/70" role="button" tabindex="0" aria-label="Upload photo 1">
+          <img class="photo-preview hidden w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt="Best friend memory 1" />
+          <div class="photo-placeholder absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+            <div class="w-12 h-12 rounded-full bg-white/85 shadow-sm flex items-center justify-center mb-2.5 text-rose-500 group-hover:scale-110 transition-transform">📷</div>
+            <span class="text-sm font-bold text-[#881337]/85">Click to add your photo</span>
+            <span class="text-xs text-[#9a5b6d] mt-0.5">Saved automatically ✨</span>
+          </div>
+          <div class="absolute inset-0 bg-[#881337]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="px-4 py-1.5 rounded-full bg-white/95 text-[#881337] text-xs font-bold shadow">📷 Change Photo</span>
+          </div>
+          <input type="file" accept="image/*" class="photo-input hidden" />
+        </div>
+        <div class="mt-4 text-center">
+          <p class="mem-caption editable-field font-hand text-2xl sm:text-[27px] text-[#4a2c2a] leading-snug" contenteditable="true" spellcheck="false">Still laughing about this day 💕</p>
+          <p class="mem-date editable-field inline-block text-[11px] font-bold tracking-[0.18em] uppercase text-[#9a5b6d] mt-1" contenteditable="true" spellcheck="false">Memory 01 · Golden Day</p>
+        </div>
+      </article>
+
+      <!-- Polaroid 2 -->
+      <article class="polaroid-card tilt-2 group" data-mem-id="1">
+        <div class="washi-tape washi-gold" aria-hidden="true"></div>
+        <span class="absolute top-3 right-3 text-amber-400/80 text-base pointer-events-none z-10" aria-hidden="true">✦</span>
+        <div class="photo-trigger relative aspect-[4/3.5] w-full overflow-hidden rounded-[3px] cursor-pointer bg-gradient-to-br from-[#fef3c7] via-[#fffaf5] to-[#fce7f3] border border-amber-200/70" role="button" tabindex="0" aria-label="Upload photo 2">
+          <img class="photo-preview hidden w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt="Best friend memory 2" />
+          <div class="photo-placeholder absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+            <div class="w-12 h-12 rounded-full bg-white/85 shadow-sm flex items-center justify-center mb-2.5 text-amber-500 group-hover:scale-110 transition-transform">📷</div>
+            <span class="text-sm font-bold text-[#881337]/85">Click to add your photo</span>
+            <span class="text-xs text-[#9a5b6d] mt-0.5">Saved automatically 🌸</span>
+          </div>
+          <div class="absolute inset-0 bg-[#881337]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="px-4 py-1.5 rounded-full bg-white/95 text-[#881337] text-xs font-bold shadow">📷 Change Photo</span>
+          </div>
+          <input type="file" accept="image/*" class="photo-input hidden" />
+        </div>
+        <div class="mt-4 text-center">
+          <p class="mem-caption editable-field font-hand text-2xl sm:text-[27px] text-[#4a2c2a] leading-snug" contenteditable="true" spellcheck="false">My favorite partner in crime ✨</p>
+          <p class="mem-date editable-field inline-block text-[11px] font-bold tracking-[0.18em] uppercase text-[#9a5b6d] mt-1" contenteditable="true" spellcheck="false">Memory 02 · Bestie Chaos</p>
+        </div>
+      </article>
+
+      <!-- Polaroid 3 -->
+      <article class="polaroid-card tilt-3 group" data-mem-id="2">
+        <div class="washi-tape washi-blush" aria-hidden="true"></div>
+        <span class="absolute top-3 right-3 text-pink-400/80 text-base pointer-events-none z-10" aria-hidden="true">♥</span>
+        <div class="photo-trigger relative aspect-[4/3.5] w-full overflow-hidden rounded-[3px] cursor-pointer bg-gradient-to-br from-[#ffe4e6] via-[#fffaf5] to-[#fce7f3] border border-rose-200/70" role="button" tabindex="0" aria-label="Upload photo 3">
+          <img class="photo-preview hidden w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt="Best friend memory 3" />
+          <div class="photo-placeholder absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+            <div class="w-12 h-12 rounded-full bg-white/85 shadow-sm flex items-center justify-center mb-2.5 text-pink-500 group-hover:scale-110 transition-transform">📷</div>
+            <span class="text-sm font-bold text-[#881337]/85">Click to add your photo</span>
+            <span class="text-xs text-[#9a5b6d] mt-0.5">Saved automatically 💖</span>
+          </div>
+          <div class="absolute inset-0 bg-[#881337]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="px-4 py-1.5 rounded-full bg-white/95 text-[#881337] text-xs font-bold shadow">📷 Change Photo</span>
+          </div>
+          <input type="file" accept="image/*" class="photo-input hidden" />
+        </div>
+        <div class="mt-4 text-center">
+          <p class="mem-caption editable-field font-hand text-2xl sm:text-[27px] text-[#4a2c2a] leading-snug" contenteditable="true" spellcheck="false">Core memory unlocked forever 🌸</p>
+          <p class="mem-date editable-field inline-block text-[11px] font-bold tracking-[0.18em] uppercase text-[#9a5b6d] mt-1" contenteditable="true" spellcheck="false">Memory 03 · Pure Joy</p>
+        </div>
+      </article>
+
+      <!-- Polaroid 4 -->
+      <article class="polaroid-card tilt-4 group" data-mem-id="3">
+        <div class="washi-tape washi-champagne" aria-hidden="true"></div>
+        <span class="absolute top-3 right-3 text-rose-400/80 text-base pointer-events-none z-10" aria-hidden="true">❀</span>
+        <div class="photo-trigger relative aspect-[4/3.5] w-full overflow-hidden rounded-[3px] cursor-pointer bg-gradient-to-br from-[#fdf2ea] via-[#fffaf5] to-[#ffe4e6] border border-amber-200/70" role="button" tabindex="0" aria-label="Upload photo 4">
+          <img class="photo-preview hidden w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt="Best friend memory 4" />
+          <div class="photo-placeholder absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+            <div class="w-12 h-12 rounded-full bg-white/85 shadow-sm flex items-center justify-center mb-2.5 text-rose-500 group-hover:scale-110 transition-transform">📷</div>
+            <span class="text-sm font-bold text-[#881337]/85">Click to add your photo</span>
+            <span class="text-xs text-[#9a5b6d] mt-0.5">Saved automatically 💛</span>
+          </div>
+          <div class="absolute inset-0 bg-[#881337]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="px-4 py-1.5 rounded-full bg-white/95 text-[#881337] text-xs font-bold shadow">📷 Change Photo</span>
+          </div>
+          <input type="file" accept="image/*" class="photo-input hidden" />
+        </div>
+        <div class="mt-4 text-center">
+          <p class="mem-caption editable-field font-hand text-2xl sm:text-[27px] text-[#4a2c2a] leading-snug" contenteditable="true" spellcheck="false">Forever grateful for you 💛</p>
+          <p class="mem-date editable-field inline-block text-[11px] font-bold tracking-[0.18em] uppercase text-[#9a5b6d] mt-1" contenteditable="true" spellcheck="false">Memory 04 · Always</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- Page 03 Navigation & Reset -->
+    <div class="mt-14 flex flex-col items-center gap-5">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+        <button type="button" onclick="goToPage(2)" class="btn-cream-outline px-6 py-3 rounded-full text-sm font-bold w-full sm:w-auto">
+          ← Back to Reasons
+        </button>
+        <button type="button" onclick="goToPage(4)" class="btn-rose-gold px-8 py-3.5 rounded-full text-sm sm:text-base font-bold w-full sm:w-auto">
+          Next: Birthday Letter &amp; Wishes →
+        </button>
+      </div>
+
+      <button
+        id="openResetModalBtn"
+        type="button"
+        class="text-xs font-bold text-[#9a5b6d] hover:text-[#e11d48] underline underline-offset-4 transition-colors"
+      >
+        Reset Photos &amp; Captions
+      </button>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       PAGE 04 — BIRTHDAY LETTER & FLOATING WISH LANTERNS FINALE
+       ========================================================== -->
+  <section id="page-4" class="app-page relative z-10 max-w-3xl mx-auto px-5 sm:px-8 pt-28 md:pt-24 pb-20" aria-label="Page 04 Birthday Letter and Wish Lanterns">
+    <header class="text-center mb-9">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full frosted-cream text-xs font-bold tracking-wider text-[#9f1239] uppercase mb-3">
+        <span>🏮</span> Page 04 • Make a Wish <span>🏮</span>
+      </span>
+      <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-[#881337] leading-tight">
+        A Letter For My Best Friend
+      </h1>
+    </header>
+
+    <!-- Ivory Cotton Stationery Card -->
+    <article class="stationery-card rounded-3xl p-7 sm:p-12">
+      <!-- Corner Heart-Blossoms & Glossy Crimson Wax Seal -->
+      <span class="absolute top-4 left-5 text-rose-300 text-lg select-none" aria-hidden="true">❀</span>
+      <span class="absolute bottom-4 left-5 text-amber-400/70 text-base select-none" aria-hidden="true">✦</span>
+      <div class="wax-seal absolute -top-6 right-7" aria-hidden="true">♥</div>
+
+      <p class="font-hand text-4xl sm:text-5xl text-[#9f1239] mb-5">
+        Dearest Bestie,
+      </p>
+
+      <div class="space-y-4 font-serif text-base sm:text-lg text-[#4a2c2a]/90 leading-relaxed">
+        <p>
+          Happy Birthday to the person who makes every ordinary day feel brighter, lighter, and infinitely more fun. Having a best friend like you is truly one of the luckiest things that has ever happened to me.
+        </p>
+        <p>
+          Thank you for every chaotic adventure, every late-night heart-to-heart, and every time you made me laugh until my cheeks hurt. Your kindness, strength, and radiant heart inspire everyone lucky enough to know you.
+        </p>
+        <p>
+          As you step into this brand-new chapter, I’m wishing you big wins, cozy mornings, spontaneous trips, endless laughter, and every single dream you’ve been quietly hoping for blooming into reality.
+        </p>
+      </div>
+
+      <!-- Editable P.S. & Signature -->
+      <div class="mt-7 pt-6 border-t border-rose-200/80">
+        <div class="text-sm text-[#4a2c2a] mb-5 flex flex-wrap items-baseline gap-2">
+          <span class="font-bold text-[#e11d48] tracking-wider">P.S.</span>
+          <span
+            id="editablePS"
+            class="editable-field font-hand text-2xl text-[#881337]"
+            contenteditable="true"
+            spellcheck="false"
+            aria-label="Edit P.S. note"
+          >Don’t forget to release a wish lantern below for your new year! 🏮✨</span>
+        </div>
+
+        <div class="text-right">
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#9a5b6d] mb-1">Always cheering for you,</p>
+          <p
+            id="editableSignature"
+            class="editable-field inline-block font-hand text-4xl text-[#9f1239]"
+            contenteditable="true"
+            spellcheck="false"
+            aria-label="Edit signature"
+          >Your Best Friend 💕</p>
+          <span class="block text-[11px] text-[#9a5b6d]/75 mt-1">✎ click P.S. or signature to personalize</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Interactive Floating Wish Lanterns Box -->
+    <div class="frosted-cream rounded-3xl p-6 sm:p-8 mt-8 text-center border border-amber-300/45">
+      <h2 class="font-serif italic text-2xl sm:text-3xl font-semibold text-[#881337] mb-1.5">
+        Send a Birthday Wish Into the Sky
+      </h2>
+      <p class="text-xs sm:text-sm text-[#4a2c2a]/75 mb-5 max-w-md mx-auto">
+        Write your wish below and release as many glowing sky lanterns as your heart desires.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-xl mx-auto">
+        <input
+          id="wishInput"
+          type="text"
+          maxlength="64"
+          value="Wishing you endless joy & dreams come true ✨"
+          placeholder="Type a birthday wish..."
+          class="w-full sm:flex-1 px-5 py-3.5 rounded-full bg-white/90 border border-rose-200 text-sm font-medium text-[#4a2c2a] placeholder-[#9a5b6d]/60 focus:outline-none focus:border-[#e11d48] transition-colors"
+        />
+        <button
+          id="releaseLanternBtn"
+          type="button"
+          class="btn-rose-gold w-full sm:w-auto whitespace-nowrap px-7 py-3.5 rounded-full font-bold text-sm tracking-wide"
+        >
+          Release Wish Lantern 🏮✨
+        </button>
+      </div>
+    </div>
+
+    <!-- Page 04 Bottom Navigation -->
+    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <button type="button" onclick="goToPage(3)" class="btn-cream-outline px-6 py-3 rounded-full text-sm font-bold w-full sm:w-auto">
+        ← Back to Memories
+      </button>
+      <button type="button" onclick="replayFullJourney()" class="btn-cream-outline px-6 py-3 rounded-full text-sm font-bold w-full sm:w-auto">
+        Replay Full Journey ↺
+      </button>
+    </div>
+  </section>
+
+  <!-- Custom Warm-Cream & Rose Reset Confirmation Modal -->
+  <div
+    id="resetModal"
+    class="fixed inset-0 z-90 hidden items-center justify-center bg-[#4c0d24]/45 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resetModalTitle"
+  >
+    <div class="frosted-cream rounded-3xl max-w-sm w-full p-6 sm:p-7 text-center border border-rose-200">
+      <div class="text-3xl mb-2">🌸</div>
+      <h2 id="resetModalTitle" class="font-script text-4xl text-[#881337] mb-2">
+        Reset Memories?
+      </h2>
+      <p class="text-sm text-[#4a2c2a]/80 mb-6">
+        This will clear your uploaded photos and restore the default handwritten captions and dates.
+      </p>
+      <div class="flex items-center justify-center gap-3">
+        <button id="cancelResetBtn" type="button" class="btn-cream-outline px-5 py-2.5 rounded-full text-xs font-bold">
+          Keep Memories
+        </button>
+        <button id="confirmResetBtn" type="button" class="btn-rose-gold px-5 py-2.5 rounded-full text-xs font-bold">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Soft Pastel Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-90 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 px-5 py-2.5 rounded-full frosted-cream border border-rose-300/60 text-xs sm:text-sm font-bold text-[#881337] whitespace-nowrap max-w-[92vw] truncate"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <script>
+    /**
+     * Happy Birthday, Bestie — Unified 4-Page Animated Birthday Website
+     * Page 01: 3-Stage Intro (Bow & Arrow -> Letterbox -> 750+ Heart-Flower Tree)
+     * Page 02: Constellation of Reasons (6-Star Heart Constellation)
+     * Page 03: Sweet Memories (Interactive Polaroids + localStorage)
+     * Page 04: Birthday Letter + Floating Wish Lanterns Finale
+     */
+
+    const STORAGE_KEY = 'bestie_bloom_birthday_4page_v1';
+
+    const STAR_REASONS = [
+      {
+        tag: '✦ Star 01 • Endless Laughter ✦',
+        title: '1. Endless Laughter',
+        body: 'From our ridiculous inside jokes to laughing until we literally can’t breathe—nobody on earth makes ordinary days as hilariously unforgettable as you do.'
+      },
+      {
+        tag: '✦ Star 02 • My Safe Space ✦',
+        title: '2. My Safe Space',
+        body: 'Thank you for always listening without judgment, cheering me on when I doubt myself, and being the warmest, safest person to talk to at any hour.'
+      },
+      {
+        tag: '✦ Star 03 • Purest Kindness ✦',
+        title: '3. Purest Kindness',
+        body: 'You have the gentlest, most genuine heart. The way you care for the people around you makes the whole world feel softer and brighter.'
+      },
+      {
+        tag: '✦ Star 04 • Unforgettable Memories ✦',
+        title: '4. Unforgettable Memories',
+        body: 'Every spontaneous outing, late-night chat, and silly photo with you turns into a core memory I know we’ll still be smiling about years from now.'
+      },
+      {
+        tag: '✦ Star 05 • Your Radiant Spirit ✦',
+        title: '5. Your Radiant Spirit',
+        body: 'Your energy, resilience, and grace are genuinely inspiring. I am so proud of the woman you are and everything you’re becoming.'
+      },
+      {
+        tag: '✦ Star 06 • Bestie Forever ✦',
+        title: '6. Bestie Forever',
+        body: 'No matter where life takes us next, I’ll always be in your corner—celebrating your wins, holding you up on tough days, and grateful for you always.'
+      }
+    ];
+
+    const DEFAULT_MEMORIES = [
+      { caption: 'Still laughing about this day 💕', date: 'Memory 01 · Golden Day' },
+      { caption: 'My favorite partner in crime ✨', date: 'Memory 02 · Bestie Chaos' },
+      { caption: 'Core memory unlocked forever 🌸', date: 'Memory 03 · Pure Joy' },
+      { caption: 'Forever grateful for you 💛', date: 'Memory 04 · Always' }
+    ];
+
+    /* ==========================================================
+       1. Toast Notification Helper
+       ========================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    /* ==========================================================
+       2. Audio Engine (MP3 + Seamless Web Audio Fallback)
+       ========================================================== */
+    let audioCtx = null;
+    let musicPlaying = false;
+    let melodyTimer = null;
+    let melodyStep = 0;
+
+    // Gentle romantic music-box / harp notes
+    const MELODY_NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 739.99, 880.0, 739.99, 493.88, 659.25, 783.99, 659.25, 523.25, 587.33, 659.25, 783.99];
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration = 1.6, volume = 0.045, type = 'sine', delay = 0) {
+      try {
+        ensureAudioCtx();
+        const t = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(volume, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + duration + 0.05);
+      } catch {}
+    }
+
+    function playBowTwang() {
+      try {
+        ensureAudioCtx();
+        const t = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(200, t);
+        osc.frequency.exponentialRampToValueAtTime(90, t + 0.24);
+        gain.gain.setValueAtTime(0.13, t);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.28);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.3);
+      } catch {}
+    }
+
+    function playChime() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 1.4, 0.045, 'sine', i * 0.06));
+    }
+
+    function playHarpArpeggio() {
+      [440, 523.25, 659.25, 783.99, 987.77, 1046.5, 1318.5].forEach((f, i) =>
+        playTone(f, 1.9, 0.045, 'sine', i * 0.075)
+      );
+    }
+
+    function startSynthMelody() {
+      playTone(MELODY_NOTES[melodyStep % MELODY_NOTES.length], 1.7, 0.04, 'sine');
+      melodyStep++;
+      clearInterval(melodyTimer);
+      melodyTimer = setInterval(() => {
+        playTone(MELODY_NOTES[melodyStep % MELODY_NOTES.length], 1.7, 0.04, 'sine');
+        melodyStep++;
+      }, 620);
+    }
+
+    function initMusicToggle() {
+      const btn = document.getElementById('musicToggleBtn');
+      const label = document.getElementById('musicLabel');
+      const bgMusic = document.getElementById('bgMusic');
+
+      btn.addEventListener('click', () => {
+        if (!musicPlaying) {
+          musicPlaying = true;
+          btn.classList.add('playing');
+          btn.setAttribute('aria-pressed', 'true');
+          label.textContent = 'Pause Melody ❚❚';
+
+          // Try playing user's my-song.mp3; fall back to Web Audio melody if unavailable
+          bgMusic.volume = 0.55;
+          const playPromise = bgMusic.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              startSynthMelody();
+            });
+          }
+        } else {
+          musicPlaying = false;
+          btn.classList.remove('playing');
+          btn.setAttribute('aria-pressed', 'false');
+          label.textContent = 'Play Melody ♪';
+          bgMusic.pause();
+          clearInterval(melodyTimer);
+        }
+      });
+    }
+
+    /* ==========================================================
+       3. Ambient Heart-Petals & Sparkles (Pages 02–04)
+       ========================================================== */
+    function initAmbientLayer() {
+      const layer = document.getElementById('ambientLayer');
+      const symbols = ['♡', '❀', '✿', '♥'];
+      const colors = ['#f472b6', '#fb7185', '#e11d48', '#f59e0b'];
+
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('span');
+        el.className = 'ambient-petal';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 96 + 2}%`;
+        el.style.fontSize = `${10 + Math.random() * 10}px`;
+        el.style.color = colors[i % colors.length];
+        el.style.setProperty('--a-dur', `${13 + Math.random() * 10}s`);
+        el.style.setProperty('--a-del', `${-Math.random() * 18}s`);
+        el.style.setProperty('--a-drift', `${(Math.random() - 0.5) * 90}px`);
+        el.style.setProperty('--a-op', `${0.28 + Math.random() * 0.3}`);
+        layer.appendChild(el);
+      }
+
+      for (let i = 0; i < 12; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'ambient-sparkle';
+        sp.textContent = i % 2 === 0 ? '✦' : '✧';
+        sp.style.left = `${Math.random() * 94 + 3}%`;
+        sp.style.top = `${Math.random() * 90 + 5}%`;
+        sp.style.fontSize = `${9 + Math.random() * 8}px`;
+        sp.style.color = i % 2 === 0 ? '#f59e0b' : '#f472b6';
+        sp.style.setProperty('--a-dur', `${2.6 + Math.random() * 2.4}s`);
+        sp.style.setProperty('--a-del', `${Math.random() * 3}s`);
+        layer.appendChild(sp);
+      }
+    }
+
+    /* ==========================================================
+       4. 4-Page Navigation & Top Pill Stepper
+       ========================================================== */
+    const journeyNavWrap = document.getElementById('journeyNavWrap');
+    const ambientLayer = document.getElementById('ambientLayer');
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    let currentPage = 1;
+
+    function goToPage(pageNum, jumpToTree = false) {
+      currentPage = pageNum;
+      document.querySelectorAll('.app-page').forEach((p) => p.classList.remove('active-page'));
+      const target = document.getElementById(`page-${pageNum}`);
+      if (target) {
+        void target.offsetWidth;
+        target.classList.add('active-page');
+      }
+
+      document.querySelectorAll('.nav-pill').forEach((pill) => {
+        pill.classList.toggle('active-pill', Number(pill.getAttribute('data-nav')) === pageNum);
+      });
+
+      if (pageNum === 1) {
+        document.body.classList.add('lock-scroll');
+        ambientLayer.classList.remove('visible');
+        if (jumpToTree) {
+          enterStage3();
+        }
+      } else {
+        document.body.classList.remove('lock-scroll');
+        musicToggleBtn.classList.remove('dark-mode');
+        journeyNavWrap.classList.add('visible');
+        ambientLayer.classList.add('visible');
+        cancelAnimationFrame(treeAnimId);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function replayFullJourney() {
+      goToPage(1, false);
+      resetToStage1();
+    }
+
+    /* ==========================================================
+       5. PAGE 01 — Stage 1: Interactive Bow & Arrow
+       ========================================================== */
+    const stage1El = document.getElementById('stage1');
+    const stage1Svg = document.getElementById('stage1Svg');
+    const stage1Caption = document.getElementById('stage1Caption');
+    const heartAnchor = document.getElementById('heartAnchor');
+    const heartGlowCircle = document.getElementById('heartGlowCircle');
+    const heartPulseGroup = document.getElementById('heartPulseGroup');
+    const bowGroup = document.getElementById('bowGroup');
+    const bowLimbs = document.getElementById('bowLimbs');
+    const bowString = document.getElementById('bowString');
+    const arrowGroup = document.getElementById('arrowGroup');
+    const trajectoryArc = document.getElementById('trajectoryArc');
+    const burstLayer = document.getElementById('burstLayer');
+    const shockwaveCircle = document.getElementById('shockwaveCircle');
+
+    let s1 = {
+      W: window.innerWidth, H: window.innerHeight,
+      hx: 0, hy: 0, bx: 0, by: 0, angle: 0, dist: 0,
+      maxPull: 82, pull: 0, isDragging: false, hasShot: false,
+      dragStartX: 0, dragStartY: 0, moved: false
+    };
+
+    function layoutStage1() {
+      s1.W = window.innerWidth;
+      s1.H = window.innerHeight;
+      const isMobile = s1.W < 640;
+      stage1Svg.setAttribute('viewBox', `0 0 ${s1.W} ${s1.H}`);
+
+      // Heart on right (top on mobile), Bow on left (bottom on mobile)
+      s1.hx = s1.W * (isMobile ? 0.52 : 0.64);
+      s1.hy = s1.H * (isMobile ? 0.32 : 0.46);
+      s1.bx = s1.W * (isMobile ? 0.28 : 0.24);
+      s1.by = s1.H * (isMobile ? 0.72 : 0.66);
+
+      s1.angle = Math.atan2(s1.hy - s1.by, s1.hx - s1.bx);
+      s1.dist = Math.hypot(s1.hx - s1.bx, s1.hy - s1.by);
+      s1.maxPull = isMobile ? 64 : 84;
+
+      const heartScale = isMobile ? 0.86 : 1.1;
+      heartAnchor.setAttribute('transform', `translate(${s1.hx}, ${s1.hy}) scale(${heartScale})`);
+      heartGlowCircle.setAttribute('cx', s1.hx);
+      heartGlowCircle.setAttribute('cy', s1.hy);
+      heartGlowCircle.setAttribute('r', isMobile ? 96 : 132);
+
+      stage1Caption.style.top = `${Math.max(22, isMobile ? s1.hy - 104 : 46)}px`;
+
+      const deg = (s1.angle * 180) / Math.PI;
+      const bowScale = isMobile ? 0.85 : 1;
+      bowGroup.setAttribute('transform', `translate(${s1.bx}, ${s1.by}) rotate(${deg}) scale(${bowScale})`);
+
+      if (!s1.hasShot) renderBowState(s1.pull);
+    }
+
+    function renderBowState(pull) {
+      const ratio = Math.min(1, Math.max(0, pull / s1.maxPull));
+      const tipX = -16 - pull * 0.24;
+      const tipY = 72 - pull * 0.1;
+      const nockX = -16 - pull;
+
+      bowLimbs.setAttribute('d', `M ${tipX} ${-tipY} Q ${10 - pull * 0.08} -52, 8 -14 L 8 14 Q ${10 - pull * 0.08} 52, ${tipX} ${tipY}`);
+      bowString.setAttribute('points', `${tipX},${-tipY} ${nockX},0 ${tipX},${tipY}`);
+      arrowGroup.setAttribute('transform', `translate(${-pull}, 0)`);
+
+      if (ratio > 0.05) {
+        const startX = s1.bx + Math.cos(s1.angle) * (86 - pull);
+        const startY = s1.by + Math.sin(s1.angle) * (86 - pull);
+        const midX = (startX + s1.hx) / 2;
+        const midY = (startY + s1.hy) / 2 - 22 * (1 - ratio * 0.5);
+        trajectoryArc.setAttribute('d', `M ${startX} ${startY} Q ${midX} ${midY} ${s1.hx} ${s1.hy}`);
+        trajectoryArc.setAttribute('opacity', (ratio * 0.58).toFixed(2));
+      } else {
+        trajectoryArc.setAttribute('opacity', '0');
+      }
+    }
+
+    function launchArrow() {
+      if (s1.hasShot) return;
+      s1.hasShot = true;
+      trajectoryArc.setAttribute('opacity', '0');
+      playBowTwang();
+
+      const snapStart = performance.now();
+      const startPull = s1.pull;
+      function animateStringSnap(now) {
+        const elapsed = (now - snapStart) / 1000;
+        if (elapsed < 0.34) {
+          const damp = Math.exp(-elapsed * 14) * Math.cos(elapsed * 42);
+          const curPull = startPull * damp * 0.35;
+          bowLimbs.setAttribute('d', `M -16 -72 Q 10 -52, 8 -14 L 8 14 Q 10 52, -16 72`);
+          bowString.setAttribute('points', `-16,-72 ${-16 - curPull},0 -16,72`);
+          requestAnimationFrame(animateStringSnap);
+        } else {
+          bowString.setAttribute('points', `-16,-72 -16,0 -16,72`);
+        }
+      }
+      requestAnimationFrame(animateStringSnap);
+
+      const flightDuration = 260;
+      const startTime = performance.now();
+      const bowScale = s1.W < 640 ? 0.85 : 1;
+      const targetX = s1.dist / bowScale - 76;
+
+      function animateFlight(now) {
+        const t = Math.min(1, (now - startTime) / flightDuration);
+        const ease = 1 - Math.pow(1 - t, 2.2);
+        arrowGroup.setAttribute('transform', `translate(${-startPull + (targetX + startPull) * ease}, 0)`);
+        if (t < 1) requestAnimationFrame(animateFlight);
+        else onHeartHit();
+      }
+      requestAnimationFrame(animateFlight);
+    }
+
+    function onHeartHit() {
+      playChime();
+      heartPulseGroup.classList.remove('heart-pulse');
+      heartPulseGroup.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+      heartPulseGroup.style.transform = 'scale(1.22)';
+
+      // Burst of tiny pink/crimson hearts
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const colors = ['#f43f5e', '#f472b6', '#e11d48', '#fbcfe8', '#fbbf24'];
+      burstLayer.innerHTML = '';
+      const particles = [];
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElementNS(svgNS, 'path');
+        p.setAttribute('d', 'M 0 6 C -1 5, -8 1, -8 -3 C -8 -6, -5 -8, -3 -8 C -1 -8, 0 -6, 0 -5 C 0 -6, 1 -8, 3 -8 C 5 -8, 8 -6, 8 -3 C 8 1, 1 5, 0 6 Z');
+        p.setAttribute('fill', colors[i % colors.length]);
+        burstLayer.appendChild(p);
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 2.4 + Math.random() * 5.2;
+        particles.push({ el: p, x: s1.hx, y: s1.hy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2, scale: 0.55 + Math.random() * 0.9, rot: (Math.random() - 0.5) * 40, life: 1 });
+      }
+      function tickBurst() {
+        let alive = false;
+        for (const pt of particles) {
+          pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.08; pt.life -= 0.022;
+          if (pt.life > 0) {
+            alive = true;
+            pt.el.setAttribute('transform', `translate(${pt.x}, ${pt.y}) rotate(${pt.rot}) scale(${pt.scale * pt.life})`);
+            pt.el.setAttribute('opacity', pt.life.toFixed(2));
+          } else pt.el.setAttribute('opacity', '0');
+        }
+        if (alive) requestAnimationFrame(tickBurst);
+      }
+      requestAnimationFrame(tickBurst);
+
+      setTimeout(() => {
+        const maxRadius = Math.hypot(s1.W, s1.H) * 1.15;
+        shockwaveCircle.style.left = `${s1.hx}px`;
+        shockwaveCircle.style.top = `${s1.hy}px`;
+        shockwaveCircle.classList.add('expand');
+        requestAnimationFrame(() => {
+          shockwaveCircle.style.transform = `translate(-50%, -50%) scale(${(maxRadius * 2) / 40})`;
+        });
+      }, 170);
+
+      setTimeout(enterStage2, 860);
+    }
+
+    function initStage1Controls() {
+      stage1Svg.addEventListener('pointerdown', (e) => {
+        if (s1.hasShot) return;
+        s1.isDragging = true;
+        s1.moved = false;
+        s1.dragStartX = e.clientX;
+        s1.dragStartY = e.clientY;
+        stage1Svg.classList.add('dragging');
+        stage1Svg.setPointerCapture(e.pointerId);
+      });
+
+      stage1Svg.addEventListener('pointermove', (e) => {
+        if (!s1.isDragging || s1.hasShot) return;
+        const dx = e.clientX - s1.dragStartX;
+        const dy = e.clientY - s1.dragStartY;
+        if (Math.hypot(dx, dy) > 6) s1.moved = true;
+        const backwardPull = -(dx * Math.cos(s1.angle) + dy * Math.sin(s1.angle));
+        s1.pull = Math.max(0, Math.min(s1.maxPull, backwardPull));
+        renderBowState(s1.pull);
+      });
+
+      const handleRelease = () => {
+        if (!s1.isDragging || s1.hasShot) return;
+        s1.isDragging = false;
+        stage1Svg.classList.remove('dragging');
+        if (!s1.moved || s1.pull < 18) {
+          const autoStart = performance.now();
+          const fromPull = s1.pull;
+          function autoDraw(now) {
+            const t = Math.min(1, (now - autoStart) / 230);
+            s1.pull = fromPull + (s1.maxPull - fromPull) * (1 - Math.pow(1 - t, 3));
+            renderBowState(s1.pull);
+            if (t < 1) requestAnimationFrame(autoDraw);
+            else launchArrow();
+          }
+          requestAnimationFrame(autoDraw);
+        } else {
+          launchArrow();
+        }
+      };
+
+      stage1Svg.addEventListener('pointerup', handleRelease);
+      stage1Svg.addEventListener('pointercancel', handleRelease);
+    }
+
+    /* ==========================================================
+       6. PAGE 01 — Stage 2: Cinematic Letterbox Card
+       ========================================================== */
+    const stage2El = document.getElementById('stage2');
+    let stage2Timer = null;
+
+    function enterStage2() {
+      stage1El.classList.remove('active-stage');
+      stage2El.classList.add('active-stage');
+      musicToggleBtn.classList.add('dark-mode');
+
+      setTimeout(() => {
+        shockwaveCircle.classList.remove('expand');
+        shockwaveCircle.style.transform = 'translate(-50%, -50%) scale(0)';
+        shockwaveCircle.style.opacity = '0';
+      }, 300);
+
+      clearTimeout(stage2Timer);
+      stage2Timer = setTimeout(enterStage3, 3200);
+    }
+
+    stage2El.addEventListener('click', () => {
+      if (!stage2El.classList.contains('active-stage')) return;
+      clearTimeout(stage2Timer);
+      enterStage3();
+    });
+
+    /* ==========================================================
+       7. PAGE 01 — Stage 3: LUSH 750+ Blooming Heart-Flower Tree
+       ========================================================== */
+    const stage3El = document.getElementById('stage3');
+    const treeCanvas = document.getElementById('treeCanvas');
+    const tCtx = treeCanvas.getContext('2d');
+
+    let treeAnimId = null;
+    let treeStartTime = 0;
+    let branches = [];
+    let blooms = [];
+    let fallingPetals = [];
+    let lastPetalSpawn = 0;
+    let treeConfig = {};
+
+    const TREE_HEART_PALETTE = [
+      '#e11d48', // vibrant crimson
+      '#be123c', // deep rose red
+      '#f43f5e', // rose red
+      '#f472b6', // hot pink
+      '#fbcfe8', // sakura blush
+      '#fb7185', // coral pink
+      '#fda4af', // soft petal pink
+      '#fef3c7'  // ivory-gold highlight
+    ];
+
+    function setupTreeScene() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      treeCanvas.width = Math.floor(W * dpr);
+      treeCanvas.height = Math.floor(H * dpr);
+      tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const isMobile = W < 768;
+      const rootX = isMobile ? W * 0.5 : W * 0.7;
+      const rootY = isMobile ? H * 1.01 : H * 1.02;
+      const trunkLen = isMobile ? H * 0.18 : H * 0.29;
+      const canopyCenterX = rootX;
+      const canopyCenterY = isMobile ? H * 0.67 : H * 0.44;
+      const heartScale = isMobile ? Math.min(W * 0.024, H * 0.0115) : Math.min(W * 0.0155, H * 0.0185);
+
+      treeConfig = { W, H, isMobile, rootX, rootY, trunkLen, canopyCenterX, canopyCenterY, heartScale };
+
+      // 1. Recursive organic dark cocoa-brown branches
+      branches = [];
+      function addBranch(x1, y1, length, angle, width, depth, startTime) {
+        const x2 = x1 + Math.cos(angle) * length;
+        const y2 = y1 + Math.sin(angle) * length;
+        const bend = (Math.random() - 0.5) * length * 0.22;
+        const cx = (x1 + x2) / 2 - Math.sin(angle) * bend;
+        const cy = (y1 + y2) / 2 + Math.cos(angle) * bend;
+        const duration = 230 + depth * 50;
+
+        branches.push({ x1, y1, cx, cy, x2, y2, w1: width, w2: Math.max(1.2, width * 0.66), startTime, duration });
+        if (depth >= 5) return;
+
+        const nextStart = startTime + duration * 0.7;
+        const subCount = depth === 0 ? 3 : 2;
+        for (let i = 0; i < subCount; i++) {
+          const spread = subCount === 3
+            ? (i - 1) * 0.42 + (Math.random() - 0.5) * 0.12
+            : (i === 0 ? -1 : 1) * (0.28 + Math.random() * 0.25);
+          addBranch(x2, y2, length * (0.66 + Math.random() * 0.13), angle + spread, width * 0.66, depth + 1, nextStart);
+        }
+      }
+      addBranch(rootX, rootY, trunkLen, -Math.PI / 2, isMobile ? 16 : 24, 0, 100);
+
+      // 2. Super-Lush 780+ Layered Heart Flowers (Plump 3D Hearts + Multi-Petal Heart-Blossom Flowers)
+      blooms = [];
+      const totalBlooms = isMobile ? 760 : 820;
+      for (let i = 0; i < totalBlooms; i++) {
+        const t = Math.random() * Math.PI * 2;
+        const r = Math.pow(Math.random(), 0.52);
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+
+        const px = canopyCenterX + hx * heartScale * r + (Math.random() - 0.5) * 10;
+        const py = canopyCenterY + hy * heartScale * r + (Math.random() - 0.5) * 10;
+        const isFlower = i % 3 === 0; // ~260+ multi-petal heart-blossom flowers mixed with ~520+ plump 3D hearts
+
+        blooms.push({
+          x: px,
+          y: py,
+          isFlower,
+          petals: isFlower ? (Math.random() > 0.5 ? 5 : 4) : 1,
+          size: isFlower
+            ? (isMobile ? 5.2 : 6.8) + Math.random() * (isMobile ? 3.5 : 4.5)
+            : (isMobile ? 5.5 : 7.2) + Math.random() * (isMobile ? 5.5 : 7.5),
+          color: TREE_HEART_PALETTE[Math.floor(Math.random() * TREE_HEART_PALETTE.length)],
+          rot: (Math.random() - 0.5) * 0.9,
+          delay: 950 + Math.random() * 1650,
+          duration: 380 + Math.random() * 260,
+          swayPhase: Math.random() * Math.PI * 2
+        });
+      }
+
+      fallingPetals = [];
+    }
+
+    function drawPlumpHeart(ctx, x, y, size, color, rot, alpha = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      const s = size;
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.72);
+      ctx.bezierCurveTo(-s * 0.1, s * 0.62, -s, s * 0.15, -s, -s * 0.34);
+      ctx.bezierCurveTo(-s, -s * 0.78, -s * 0.55, -s * 0.96, -s * 0.25, -s * 0.76);
+      ctx.bezierCurveTo(-s * 0.08, -s * 0.65, 0, -s * 0.5, 0, -s * 0.42);
+      ctx.bezierCurveTo(0, -s * 0.5, s * 0.08, -s * 0.65, s * 0.25, -s * 0.76);
+      ctx.bezierCurveTo(s * 0.55, -s * 0.96, s, -s * 0.78, s, -s * 0.34);
+      ctx.bezierCurveTo(s, s * 0.15, s * 0.1, s * 0.62, 0, s * 0.72);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+
+      // Glossy 3D highlight
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.34)';
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.38, -s * 0.42, s * 0.22, s * 0.12, -0.55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Multi-petal heart-blossom flower with a tiny warm golden center
+    function drawHeartBlossomFlower(ctx, x, y, size, color, rot, petalsCount, alpha = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+
+      const ps = size * 0.68;
+      for (let k = 0; k < petalsCount; k++) {
+        ctx.save();
+        ctx.rotate((k * Math.PI * 2) / petalsCount);
+        ctx.translate(0, -ps * 0.95);
+        ctx.beginPath();
+        ctx.moveTo(0, ps * 0.7);
+        ctx.bezierCurveTo(-ps * 0.95, ps * 0.1, -ps * 0.95, -ps * 0.75, 0, -ps * 0.38);
+        ctx.bezierCurveTo(ps * 0.95, -ps * 0.75, ps * 0.95, ps * 0.1, 0, ps * 0.7);
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Tiny warm champagne-gold flower center
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(1.8, size * 0.32), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#d97706';
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(0.9, size * 0.15), 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawGrowingBranch(b, elapsed) {
+      if (elapsed < b.startTime) return;
+      const p = Math.min(1, (elapsed - b.startTime) / b.duration);
+      const ease = 1 - Math.pow(1 - p, 2);
+      const steps = 10;
+      const maxStep = Math.max(1, Math.ceil(steps * ease));
+
+      tCtx.strokeStyle = '#4a2c2a';
+      tCtx.lineCap = 'round';
+      let prevX = b.x1, prevY = b.y1;
+
+      for (let i = 1; i <= maxStep; i++) {
+        const t = (i / steps) * ease;
+        const inv = 1 - t;
+        const nx = inv * inv * b.x1 + 2 * inv * t * b.cx + t * t * b.x2;
+        const ny = inv * inv * b.y1 + 2 * inv * t * b.cy + t * t * b.y2;
+        tCtx.lineWidth = b.w1 + (b.w2 - b.w1) * t;
+        tCtx.beginPath();
+        tCtx.moveTo(prevX, prevY);
+        tCtx.lineTo(nx, ny);
+        tCtx.stroke();
+        prevX = nx; prevY = ny;
+      }
+    }
+
+    function animateTree(now) {
+      if (currentPage !== 1) return;
+      const elapsed = now - treeStartTime;
+      const { W, H } = treeConfig;
+
+      tCtx.clearRect(0, 0, W, H);
+
+      for (let i = 0; i < branches.length; i++) {
+        drawGrowingBranch(branches[i], elapsed);
+      }
+
+      for (let i = 0; i < blooms.length; i++) {
+        const bl = blooms[i];
+        if (elapsed < bl.delay) continue;
+        const p = Math.min(1, (elapsed - bl.delay) / bl.duration);
+        const scale = p < 1 ? 1 - Math.pow(1 - p, 3) * Math.cos(p * Math.PI * 1.35) : 1;
+        const breeze = Math.sin(elapsed * 0.0018 + bl.swayPhase) * 1.5;
+        const finalSize = bl.size * Math.max(0, scale);
+        const alpha = Math.min(1, p * 1.5);
+
+        if (bl.isFlower) {
+          drawHeartBlossomFlower(tCtx, bl.x + breeze, bl.y, finalSize, bl.color, bl.rot + breeze * 0.025, bl.petals, alpha);
+        } else {
+          drawPlumpHeart(tCtx, bl.x + breeze, bl.y, finalSize, bl.color, bl.rot + breeze * 0.02, alpha);
+        }
+      }
+
+      // Fluttering heart-petals drifting across the canvas in the breeze
+      if (elapsed > 2100 && now - lastPetalSpawn > 280 && fallingPetals.length < 28) {
+        lastPetalSpawn = now;
+        const src = blooms[Math.floor(Math.random() * blooms.length)];
+        if (src) {
+          fallingPetals.push({
+            x: src.x, y: src.y,
+            vx: -(0.75 + Math.random() * 1.25),
+            vy: 0.5 + Math.random() * 0.85,
+            size: 4.5 + Math.random() * 4.5,
+            color: src.color,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.04,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      for (let i = fallingPetals.length - 1; i >= 0; i--) {
+        const fp = fallingPetals[i];
+        fp.phase += 0.035;
+        fp.x += fp.vx + Math.sin(fp.phase) * 0.45;
+        fp.y += fp.vy;
+        fp.rot += fp.vRot;
+        if (fp.y > H + 30 || fp.x < -30) {
+          fallingPetals.splice(i, 1);
+          continue;
+        }
+        drawPlumpHeart(tCtx, fp.x, fp.y, fp.size, fp.color, fp.rot, 0.88);
+      }
+
+      treeAnimId = requestAnimationFrame(animateTree);
+    }
+
+    function enterStage3() {
+      stage1El.classList.remove('active-stage');
+      stage2El.classList.remove('active-stage');
+      stage3El.classList.add('active-stage');
+      musicToggleBtn.classList.remove('dark-mode');
+      journeyNavWrap.classList.add('visible');
+
+      cancelAnimationFrame(treeAnimId);
+      setupTreeScene();
+      treeStartTime = performance.now();
+      lastPetalSpawn = treeStartTime;
+      treeAnimId = requestAnimationFrame(animateTree);
+
+      stage3El.classList.remove('show-text');
+      setTimeout(() => stage3El.classList.add('show-text'), 1150);
+    }
+
+    function resetToStage1() {
+      cancelAnimationFrame(treeAnimId);
+      clearTimeout(stage2Timer);
+      stage3El.classList.remove('active-stage', 'show-text');
+      stage2El.classList.remove('active-stage');
+      journeyNavWrap.classList.remove('visible');
+      musicToggleBtn.classList.remove('dark-mode');
+
+      s1.hasShot = false;
+      s1.isDragging = false;
+      s1.pull = 0;
+      burstLayer.innerHTML = '';
+      heartPulseGroup.style.transition = '';
+      heartPulseGroup.style.transform = '';
+      heartPulseGroup.classList.add('heart-pulse');
+      layoutStage1();
+      stage1El.classList.add('active-stage');
+    }
+
+    document.getElementById('replayIntroBtn').addEventListener('click', resetToStage1);
+
+    /* ==========================================================
+       8. PAGE 02 — Constellation of Reasons
+       ========================================================== */
+    function initConstellation() {
+      const litStars = new Set();
+      const counterEl = document.getElementById('starCounter');
+      const tagEl = document.getElementById('reasonTag');
+      const titleEl = document.getElementById('reasonTitle');
+      const bodyEl = document.getElementById('reasonBody');
+      const nodes = document.querySelectorAll('.star-node');
+
+      function activateStar(idx, silent = false) {
+        litStars.add(idx);
+        const node = document.querySelector(`.star-node[data-star="${idx}"]`);
+        if (node) node.classList.add('lit');
+        const line = document.getElementById(`cLine-${idx}`);
+        if (line) line.classList.add('lit');
+
+        const data = STAR_REASONS[idx];
+        tagEl.textContent = data.tag;
+        titleEl.textContent = data.title;
+        bodyEl.textContent = data.body;
+        counterEl.textContent = `${litStars.size} / 6 stars lit ✨`;
+
+        if (!silent) playTone(523.25 + idx * 68, 1.3, 0.05, 'sine');
+      }
+
+      nodes.forEach((node) => {
+        const idx = Number(node.getAttribute('data-star'));
+        node.addEventListener('click', () => activateStar(idx));
+        node.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activateStar(idx);
+          }
+        });
+      });
+
+      document.getElementById('lightAllStarsBtn').addEventListener('click', () => {
+        STAR_REASONS.forEach((_, i) => setTimeout(() => activateStar(i, true), i * 110));
+        playChime();
+        showToast('All 6 stars are shining for you ✨');
+      });
+    }
+
+    /* ==========================================================
+       9. PAGE 03 & 04 — LocalStorage, Polaroids & Reset Modal
+       ========================================================== */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { photos: {}, captions: {}, dates: {}, ps: '', signature: '' };
+        const p = JSON.parse(raw);
+        return {
+          photos: p.photos || {},
+          captions: p.captions || {},
+          dates: p.dates || {},
+          ps: p.ps || '',
+          signature: p.signature || ''
+        };
+      } catch {
+        return { photos: {}, captions: {}, dates: {}, ps: '', signature: '' };
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch {
+        showToast('Saved for this session (browser storage full) ✨');
+        return false;
+      }
+    }
+
+    function compressImage(file, maxDim = 850, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) { height = Math.round((height * maxDim) / width); width = maxDim; }
+              else { width = Math.round((width * maxDim) / height); height = maxDim; }
+            }
+            const c = document.createElement('canvas');
+            c.width = width; c.height = height;
+            c.getContext('2d').drawImage(img, 0, 0, width, height);
+            resolve(c.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function initPolaroidsAndLetter() {
+      const state = loadState();
+
+      document.querySelectorAll('.polaroid-card').forEach((card) => {
+        const id = card.getAttribute('data-mem-id');
+        const trigger = card.querySelector('.photo-trigger');
+        const input = card.querySelector('.photo-input');
+        const preview = card.querySelector('.photo-preview');
+        const placeholder = card.querySelector('.photo-placeholder');
+        const caption = card.querySelector('.mem-caption');
+        const dateEl = card.querySelector('.mem-date');
+
+        if (state.photos[id]) {
+          preview.src = state.photos[id];
+          preview.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+        }
+        if (state.captions[id]) caption.textContent = state.captions[id];
+        if (state.dates[id]) dateEl.textContent = state.dates[id];
+
+        const openPicker = () => input.click();
+        trigger.addEventListener('click', openPicker);
+        trigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(); }
+        });
+
+        input.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            const dataUrl = await compressImage(file);
+            preview.src = dataUrl;
+            preview.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            const latest = loadState();
+            latest.photos[id] = dataUrl;
+            if (saveState(latest)) showToast('Memory added to your Polaroid wall 💕');
+          } catch {
+            showToast('Could not load that image. Please try another.');
+          } finally {
+            input.value = '';
+          }
+        });
+
+        caption.addEventListener('blur', () => {
+          if (!caption.textContent.trim()) caption.textContent = DEFAULT_MEMORIES[Number(id)].caption;
+          const latest = loadState();
+          latest.captions[id] = caption.textContent.trim();
+          saveState(latest);
+        });
+
+        dateEl.addEventListener('blur', () => {
+          if (!dateEl.textContent.trim()) dateEl.textContent = DEFAULT_MEMORIES[Number(id)].date;
+          const latest = loadState();
+          latest.dates[id] = dateEl.textContent.trim();
+          saveState(latest);
+        });
+      });
+
+      // Editable P.S. & Signature on Page 04
+      const psEl = document.getElementById('editablePS');
+      const sigEl = document.getElementById('editableSignature');
+      if (state.ps) psEl.textContent = state.ps;
+      if (state.signature) sigEl.textContent = state.signature;
+
+      psEl.addEventListener('blur', () => {
+        const latest = loadState();
+        latest.ps = psEl.textContent.trim();
+        saveState(latest);
+      });
+      sigEl.addEventListener('blur', () => {
+        const latest = loadState();
+        latest.signature = sigEl.textContent.trim();
+        saveState(latest);
+      });
+
+      // Custom Reset Modal
+      const modal = document.getElementById('resetModal');
+      const openBtn = document.getElementById('openResetModalBtn');
+      const cancelBtn = document.getElementById('cancelResetBtn');
+      const confirmBtn = document.getElementById('confirmResetBtn');
+
+      const closeModal = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+      openBtn.addEventListener('click', () => { modal.classList.remove('hidden'); modal.classList.add('flex'); });
+      cancelBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      confirmBtn.addEventListener('click', () => {
+        const latest = loadState();
+        latest.photos = {}; latest.captions = {}; latest.dates = {};
+        saveState(latest);
+
+        document.querySelectorAll('.polaroid-card').forEach((card) => {
+          const id = Number(card.getAttribute('data-mem-id'));
+          card.querySelector('.photo-preview').src = '';
+          card.querySelector('.photo-preview').classList.add('hidden');
+          card.querySelector('.photo-placeholder').classList.remove('hidden');
+          card.querySelector('.mem-caption').textContent = DEFAULT_MEMORIES[id].caption;
+          card.querySelector('.mem-date').textContent = DEFAULT_MEMORIES[id].date;
+        });
+
+        closeModal();
+        showToast('Photos & captions reset 🌸');
+      });
+    }
+
+    /* ==========================================================
+       10. PAGE 04 — Floating Wish Lanterns Finale
+       ========================================================== */
+    function initWishLanterns() {
+      const sky = document.getElementById('lanternSkyLayer');
+      const input = document.getElementById('wishInput');
+      const btn = document.getElementById('releaseLanternBtn');
+
+      function spawnPetalBurst(originX, originY) {
+        const symbols = ['♥', '♡', '❀', '✦'];
+        const colors = ['#e11d48', '#f472b6', '#fb7185', '#f59e0b'];
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement('span');
+          el.className = 'burst-petal';
+          el.textContent = symbols[i % symbols.length];
+          el.style.left = `${originX}px`;
+          el.style.top = `${originY}px`;
+          el.style.color = colors[i % colors.length];
+          el.style.fontSize = `${12 + Math.random() * 10}px`;
+          el.style.setProperty('--px', `${(Math.random() - 0.5) * 220}px`);
+          el.style.setProperty('--py', `${-(80 + Math.random() * 180)}px`);
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 2000);
+        }
+      }
+
+      function releaseLantern() {
+        const wishText = input.value.trim() || 'Wishing you endless joy & dreams come true ✨';
+        const lantern = document.createElement('div');
+        lantern.className = 'sky-lantern';
+        lantern.style.left = `${12 + Math.random() * 72}%`;
+        lantern.style.setProperty('--l-dur', `${10 + Math.random() * 4}s`);
+        lantern.style.setProperty('--l-sway', `${(Math.random() - 0.5) * 90}px`);
+        lantern.style.setProperty('--l-sway-end', `${(Math.random() - 0.5) * 110}px`);
+
+        lantern.innerHTML = `
+          <div class="lantern-body"><div class="lantern-flame"></div></div>
+          <div class="lantern-rim"></div>
+          <div class="lantern-wish-tag"></div>
+        `;
+        lantern.querySelector('.lantern-wish-tag').textContent = wishText;
+        sky.appendChild(lantern);
+
+        const rect = btn.getBoundingClientRect();
+        spawnPetalBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        playHarpArpeggio();
+        showToast('Your wish lantern is floating into the sky 🏮✨');
+
+        setTimeout(() => lantern.remove(), 14500);
+      }
+
+      btn.addEventListener('click', releaseLantern);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); releaseLantern(); }
+      });
+    }
+
+    /* ==========================================================
+       11. Initialize Everything on Load
+       ========================================================== */
+    window.addEventListener('resize', () => {
+      layoutStage1();
+      if (currentPage === 1 && stage3El.classList.contains('active-stage')) {
+        setupTreeScene();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.body.classList.add('lock-scroll');
+      layoutStage1();
+      initStage1Controls();
+      initMusicToggle();
+      initAmbientLayer();
+      initConstellation();
+      initPolaroidsAndLetter();
+      initWishLanterns();
+
+      document.querySelectorAll('.nav-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const target = Number(pill.getAttribute('data-nav'));
+          goToPage(target, target === 1);
+        });
+      });
+      document.querySelector('.nav-pill[data-nav="1"]').classList.add('active-pill');
+    });
+  </script>
+  <!-- Custom MP3 Music Player -->
+<audio id="myCustomSong" src="my-song.mp3" loop preload="auto"></audio>
+
+<button id="mySongBtn" type="button" style="
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 99999;
+  min-width: 150px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e11d48, #f472b6);
+  color: #ffffff;
+  font-family: sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+">Play Song ♪</button>
+
+<script>
+  const myCustomSong = document.getElementById('myCustomSong');
+  const mySongBtn = document.getElementById('mySongBtn');
+  myCustomSong.volume = 0.7;
+
+  mySongBtn.addEventListener('click', async () => {
+    try {
+      if (myCustomSong.paused) {
+        await myCustomSong.play();
+        mySongBtn.textContent = 'Pause Song ❚❚';
+      } else {
+        myCustomSong.pause();
+        mySongBtn.textContent = 'Play Song ♪';
+      }
+    } catch (err) {
+      alert('Audio error: ' + err.message);
+      console.error(err);
+    }
+  });
+</script>
+</body>
+</html>
