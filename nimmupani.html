@@ -450,12 +450,52 @@
 
     .star-node {
       cursor: pointer;
-      transition: transform 0.3s ease;
-      transform-box: fill-box;
-      transform-origin: center;
+      outline: none;
+      transition: filter 0.25s ease;
     }
-    .star-node:hover {
-      transform: scale(1.18);
+    .star-node:hover,
+    .star-node:focus {
+      outline: none;
+      filter: drop-shadow(0 0 12px rgba(254, 240, 138, 0.95));
+    }
+
+    /* Floating Reason Card */
+    #floatingReason {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      z-index: 95;
+      width: min(90vw, 420px);
+      padding: 26px 24px 24px;
+      border-radius: 26px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #floatingReason.show {
+      opacity: 1;
+      pointer-events: auto;
+      animation: floatCard 3.2s ease-in-out infinite;
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+      50%      { transform: translate(-50%, -50%) translateY(-8px); }
+    }
+    #closeFloatingReason {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(159, 18, 57, 0.12);
+      color: #881337;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
     }
     .star-halo {
       opacity: 0.22;
@@ -968,18 +1008,13 @@
     </div>
 
     <!-- Frosted-Cream Note Card Revealed on Star Click -->
-    <div id="reasonCard" class="frosted-cream rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto mt-6 text-center" aria-live="polite">
-      <p id="reasonTag" class="text-xs font-bold tracking-[0.22em] uppercase text-[#d97706] mb-1.5">
-        ✦ Tap a Star Above ✦
-      </p>
-      <h2 id="reasonTitle" class="font-serif italic text-2xl sm:text-3xl font-semibold text-[#881337] mb-2">
-        Six Reasons You’re Unforgettable
-      </h2>
-      <p id="reasonBody" class="text-sm sm:text-base text-[#4a2c2a]/85 leading-relaxed">
-        Every glowing star-blossom holds a little note about why having you as my best friend is one of life’s greatest gifts.
-      </p>
+   <!-- Floating Reason Card -->
+    <div id="floatingReason" class="frosted-cream" role="dialog" aria-live="polite">
+      <button id="closeFloatingReason" type="button" aria-label="Close">×</button>
+      <p id="reasonTag" class="text-xs font-bold tracking-[0.22em] uppercase text-[#d97706] mb-1.5"></p>
+      <h2 id="reasonTitle" class="font-serif italic text-2xl sm:text-3xl font-semibold text-[#881337] mb-2"></h2>
+      <p id="reasonBody" class="text-sm sm:text-base text-[#4a2c2a]/85 leading-relaxed"></p>
     </div>
-
     <!-- Page 02 Bottom Navigation -->
     <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
       <button type="button" onclick="goToPage(1, true)" class="btn-cream-outline px-6 py-3 rounded-full text-sm font-bold w-full sm:w-auto">
@@ -1502,6 +1537,9 @@
         ambientLayer.classList.add('visible');
         cancelAnimationFrame(treeAnimId);
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (pageNum === 2) {
+          setTimeout(showPage2Hint, 350);
+        }
       }
     }
 
@@ -2034,10 +2072,18 @@
     function initConstellation() {
       const litStars = new Set();
       const counterEl = document.getElementById('starCounter');
+      const popupEl = document.getElementById('floatingReason');
+      const closeBtn = document.getElementById('closeFloatingReason');
       const tagEl = document.getElementById('reasonTag');
       const titleEl = document.getElementById('reasonTitle');
       const bodyEl = document.getElementById('reasonBody');
       const nodes = document.querySelectorAll('.star-node');
+      let hideTimer = null;
+
+      closeBtn.addEventListener('click', () => {
+        popupEl.classList.remove('show');
+        clearTimeout(hideTimer);
+      });
 
       function activateStar(idx, silent = false) {
         litStars.add(idx);
@@ -2052,7 +2098,12 @@
         bodyEl.textContent = data.body;
         counterEl.textContent = `${litStars.size} / 6 stars lit ✨`;
 
-        if (!silent) playTone(523.25 + idx * 68, 1.3, 0.05, 'sine');
+        if (!silent) {
+          popupEl.classList.add('show');
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => popupEl.classList.remove('show'), 5000);
+          playTone(523.25 + idx * 68, 1.3, 0.05, 'sine');
+        }
       }
 
       nodes.forEach((node) => {
@@ -2360,5 +2411,46 @@
     }
   });
 </script>
+<!-- Page 02 Arrival Hint Popup -->
+<div
+  id="page2HintModal"
+  class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#4c0d24]/45 backdrop-blur-sm p-4"
+  role="dialog"
+  aria-modal="true"
+>
+  <div class="frosted-cream rounded-3xl max-w-sm w-full p-6 sm:p-7 text-center border border-rose-200">
+    <div class="text-3xl mb-2">✨</div>
+    <h2 class="font-script text-4xl text-[#881337] mb-2">A Little Note</h2>
+    <p class="text-sm text-[#4a2c2a]/85 leading-relaxed mb-6">
+      Click on each glowing star to reveal every reason before proceeding to the next page.
+    </p>
+    <button
+      id="closePage2HintBtn"
+      type="button"
+      class="btn-rose-gold px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold"
+    >
+      Got it ✨
+    </button>
+  </div>
+</div>
+
+<script>
+  let page2HintShown = false;
+
+  function showPage2Hint() {
+    if (page2HintShown) return;
+    page2HintShown = true;
+    const modal = document.getElementById('page2HintModal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  document.getElementById('closePage2HintBtn').addEventListener('click', () => {
+    const modal = document.getElementById('page2HintModal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  });
+</script>
+
 </body>
 </html>
