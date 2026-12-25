@@ -724,11 +724,11 @@
 <body class="antialiased selection:bg-pink-200 selection:text-rose-950">
   <!--
     READY-TO-USE CUSTOM SONG:
-    Place your own "my-song.mp3" in the same folder as birthday-wishes.html.
+    Place your own "fav.mp3" in the same folder as birthday-wishes.html.
     If no MP3 is found, the Play Melody button seamlessly falls back to the built-in
     Web Audio API romantic music-box/harp melody.
   -->
-  <audio id="bgMusic" src="my-song.mp3" loop preload="auto"></audio>
+  <audio id="bgMusic" src="fav.mp3" loop preload="auto"></audio>
   
 
   <!-- Ambient Drifting Heart-Petals & Golden Sparkles Layer (Pages 02–04) -->
@@ -1516,7 +1516,7 @@
           btn.setAttribute('aria-pressed', 'true');
           label.textContent = 'Pause Melody ❚❚';
 
-          // Try playing user's my-song.mp3; fall back to Web Audio melody if unavailable
+          // Try playing user's fav.mp3; fall back to Web Audio melody if unavailable
           bgMusic.volume = 0.55;
           const playPromise = bgMusic.play();
           if (playPromise && typeof playPromise.catch === 'function') {
@@ -2439,7 +2439,7 @@
     });
   </script>
   <!-- Custom MP3 Music Player -->
-<audio id="myCustomSong" src="my-song.mp3" loop preload="auto"></audio>
+<audio id="myCustomSong" src="fav.mp3" loop preload="auto"></audio>
 
 <button id="mySongBtn" type="button" style="
   position: fixed;
