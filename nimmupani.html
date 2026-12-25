@@ -724,11 +724,11 @@
 <body class="antialiased selection:bg-pink-200 selection:text-rose-950">
   <!--
     READY-TO-USE CUSTOM SONG:
-    Place your own "fav.mp3" in the same folder as birthday-wishes.html.
+    Place your own "my-song.mp3" in the same folder as birthday-wishes.html.
     If no MP3 is found, the Play Melody button seamlessly falls back to the built-in
     Web Audio API romantic music-box/harp melody.
   -->
-  <audio id="bgMusic" src="fav.mp3" loop preload="auto"></audio>
+  <audio id="bgMusic" src="my-song.mp3" loop preload="auto"></audio>
   
 
   <!-- Ambient Drifting Heart-Petals & Golden Sparkles Layer (Pages 02–04) -->
@@ -902,7 +902,7 @@
                 <div class="hpc-fallback"><span>📸</span><small>photo1.jpg</small></div>
                 <div class="hpc-sheen" aria-hidden="true"></div>
               </div>
-              <span class="hpc-tag">Golden Smiles ✨</span>
+              <span class="hpc-tag">✨</span>
             </div>
           </div>
         </div>
@@ -922,12 +922,12 @@
                 <div class="hpc-fallback"><span>📸</span><small>photo2.jpg</small></div>
                 <div class="hpc-sheen" aria-hidden="true"></div>
               </div>
-              <span class="hpc-tag">Pure Magic 💛</span>
+              <span class="hpc-tag">🌸</span>
             </div>
           </div>
         </div>
 
-        <!-- Photo 3 -->
+        <!-- Photo 3
         <div class="hanging-photo-card hpc-3" role="button" tabindex="0" data-caption="Shubhangi ♥">
           <div class="hpc-sway">
             <div class="hpc-cord" aria-hidden="true">
@@ -947,7 +947,7 @@
           </div>
         </div>
 
-        <!-- Photo 4 (Delete this block if you only want 3 photos) -->
+        Photo 4 (Delete this block if you only want 3 photos) -->
         <div class="hanging-photo-card hpc-4" role="button" tabindex="0" data-caption="Forever Iconic 🌸">
           <div class="hpc-sway">
             <div class="hpc-cord" aria-hidden="true">
@@ -957,11 +957,11 @@
               <div class="hpc-bulbs-top" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
-              <div class="hpc-mat">
+              <!-- <div class="hpc-mat">
                 <img src="photo4.jpg" alt="Shubhangi photo 4" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
                 <div class="hpc-fallback"><span>📸</span><small>photo4.jpg</small></div>
                 <div class="hpc-sheen" aria-hidden="true"></div>
-              </div>
+              </div> -->
               <span class="hpc-tag">Forever Iconic 🌸</span>
             </div>
           </div>
@@ -1398,7 +1398,7 @@
       },
       {
         tag: '✦ Star 06 • Always & Forever ✦',
-        title: '6. A Friendship For a Long Time',
+        title: '6. A Friendship',
         body: 'No matter where life takes us next, I’ll always be in your corner—celebrating your wins, holding you up on tough days, and grateful for you always.'
       }
     ];
@@ -1516,7 +1516,7 @@
           btn.setAttribute('aria-pressed', 'true');
           label.textContent = 'Pause Melody ❚❚';
 
-          // Try playing user's fav.mp3; fall back to Web Audio melody if unavailable
+          // Try playing user's my-song.mp3; fall back to Web Audio melody if unavailable
           bgMusic.volume = 0.55;
           const playPromise = bgMusic.play();
           if (playPromise && typeof playPromise.catch === 'function') {
@@ -1884,7 +1884,7 @@
       tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const isMobile = W < 768;
-      const rootX = isMobile ? W * 0.5 : W * 0.7;
+      const rootX = isMobile ? W * 0.5 : W * 0.72;
       const rootY = isMobile ? H * 1.01 : H * 1.02;
       const trunkLen = isMobile ? H * 0.18 : H * 0.29;
       const canopyCenterX = rootX;
@@ -2017,7 +2017,7 @@
       const steps = 10;
       const maxStep = Math.max(1, Math.ceil(steps * ease));
 
-      tCtx.strokeStyle = '#4a2c2a';
+      tCtx.strokeStyle = '#8b5a4b';
       tCtx.lineCap = 'round';
       let prevX = b.x1, prevY = b.y1;
 
@@ -2439,7 +2439,7 @@
     });
   </script>
   <!-- Custom MP3 Music Player -->
-<audio id="myCustomSong" src="fav.mp3" loop preload="auto"></audio>
+<audio id="myCustomSong" src="my-song.mp3" loop preload="auto"></audio>
 
 <button id="mySongBtn" type="button" style="
   position: fixed;
